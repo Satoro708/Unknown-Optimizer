@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unknown Optimizer v1 - Beta</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Inter',sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#0a0a0a,#1c1c1c);
+    color:#fff;
+    overflow:hidden;
+  }
+  .container{
+    text-align:center;
+    padding:50px 30px;
+    background:rgba(255,255,255,0.05);
+    border-radius:20px;
+    backdrop-filter: blur(15px);
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    max-width:500px;
+    width:90%;
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+  }
+  h1{
+    font-size:32px;
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  p{
+    font-size:16px;
+    color:#bbb;
+  }
+  .btn-group{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    padding:16px 40px;
+    font-size:16px;
+    font-weight:700;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    text-decoration:none;
+    transition: all 0.3s ease;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  }
+  .btn-free{
+    background: linear-gradient(90deg,#00c6ff,#0072ff);
+    color:#fff;
+  }
+  .btn-free:hover{
+    transform: translateY(-5px);
+    box-shadow:0 15px 40px rgba(0,114,255,0.5);
+  }
+  .btn-premium{
+    background: linear-gradient(90deg,#ff0057,#ff8a00);
+    color:#fff;
+  }
+  .btn-premium:hover{
+    transform: translateY(-5px);
+    box-shadow:0 15px 40px rgba(255,0,87,0.5);
+  }
+  /* Overlay for Coming Soon */
+  .overlay{
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.95);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+    z-index:10;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 0.3s ease;
+  }
+  .overlay.show{
+    opacity:1;
+    pointer-events:auto;
+  }
+  .overlay h2{
+    font-size:32px;
+    margin-bottom:20px;
+    color:#fff;
+  }
+  .overlay p{
+    font-size:18px;
+    color:#bbb;
+    margin-bottom:30px;
+  }
+  .overlay a{
+    padding:14px 30px;
+    background:#7289da;
+    color:#fff;
+    font-weight:700;
+    border-radius:12px;
+    text-decoration:none;
+    font-size:16px;
+    transition: all 0.3s ease;
+    margin-bottom:15px;
+    display:inline-block;
+  }
+  .overlay a:hover{
+    background:#5b6eae;
+    transform: translateY(-3px);
+  }
+  .btn-close{
+    padding:12px 25px;
+    background:#ff0057;
+    border:none;
+    border-radius:12px;
+    font-weight:700;
+    color:#fff;
+    cursor:pointer;
+    font-size:16px;
+    transition: all 0.3s ease;
+  }
+  .btn-close:hover{
+    background:#ff3366;
+    transform: translateY(-3px);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Unknown Optimizer v1 - Beta</h1>
+  <p>Choose your version below:</p>
+  <div class="btn-group">
+    <a class="btn btn-free" href="https://www.mediafire.com/file/9ggw74w4mrumnwr/Unk+v1.rar/file" target="_blank">Download Free</a>
+    <button class="btn btn-premium" id="premiumBtn">Get Premium</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <h2>Coming Soon!</h2>
+  <p>The premium optimizer is almost ready. Join our Discord for updates:</p>
+  <a href="https://discord.gg/SmnWDVUh9C" target="_blank">Join Discord</a>
+  <button class="btn-close" id="closeOverlay">Back</button>
+</div>
+
+<script>
+  const premiumBtn = document.getElementById('premiumBtn');
+  const overlay = document.getElementById('overlay');
+  const closeBtn = document.getElementById('closeOverlay');
+
+  premiumBtn.addEventListener('click', ()=>{
+    overlay.classList.add('show');
+  });
+
+  closeBtn.addEventListener('click', ()=>{
+    overlay.classList.remove('show');
+  });
+</script>
+
+</body>
+</html>
